@@ -3,6 +3,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 node_modules/
+_metadata/
 *.crx
 *.pem
 *.zip
