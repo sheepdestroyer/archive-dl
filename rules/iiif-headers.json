@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://antenati.cultura.gov.it"
+        }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "iiif-antenati.cultura.gov.it",
+        "dam-antenati.cultura.gov.it"
+      ],
+      "excludedInitiatorDomains": [
+        "antenati.cultura.gov.it"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]

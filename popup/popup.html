@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antenati Full-Res Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-row">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="" width="24" height="24" class="brand-icon">
+        <div>
+          <h1 id="brand-title" class="brand-title">Antenati Full-Res</h1>
+          <p id="brand-sub" class="brand-sub">Portale Antenati Scan Downloader</p>
+        </div>
+      </div>
+      <select id="lang-select" class="lang-select" aria-label="Interface language">
+        <option value="auto">Auto</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Loading state -->
+    <section id="state-loading" class="card state-box" aria-live="polite">
+      <progress id="loading-spinner" class="afdl-spinner" aria-label="Inspecting current page"></progress>
+      <p id="loading-text" class="muted">Inspecting active tab…</p>
+    </section>
+
+    <!-- Non-Antenati / empty state -->
+    <section id="state-inactive" class="card state-box" hidden>
+      <p id="inactive-title" class="empty-title">Open an Antenati archive scan</p>
+      <p id="inactive-body" class="muted">
+        Navigate to any digitized register on antenati.cultura.gov.it to download scans at full zoomed-in resolution.
+      </p>
+      <button id="btn-open-antenati" type="button" class="btn btn-secondary">
+        Open Portale Antenati
+      </button>
+    </section>
+
+    <!-- Error state -->
+    <section id="state-error" class="card error-box" hidden role="alert">
+      <p id="error-text" class="error-text"></p>
+      <button id="btn-retry" type="button" class="btn btn-secondary">Retry</button>
+    </section>
+
+    <!-- Active archive state -->
+    <section id="state-active" hidden>
+      <div class="card info-card">
+        <p id="archive-title" class="archive-title">Archive Register</p>
+        <dl class="meta-grid">
+          <div>
+            <dt id="label-meta-page">Page</dt>
+            <dd id="meta-page">—</dd>
+          </div>
+          <div>
+            <dt id="label-meta-resolution">Full Resolution</dt>
+            <dd id="meta-resolution">Detecting…</dd>
+          </div>
+          <div>
+            <dt id="label-meta-scan-id">Scan ID</dt>
+            <dd id="meta-scan-id" class="mono">—</dd>
+          </div>
+          <div>
+            <dt id="label-meta-archive-id">Archive ID</dt>
+            <dd id="meta-archive-id" class="mono">—</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card controls-card">
+        <div class="field-row">
+          <label id="label-format" for="format-select" class="field-label">Format</label>
+          <select id="format-select" class="select">
+            <option id="opt-jpeg" value="jpeg">JPEG (Original / High Quality)</option>
+            <option id="opt-png" value="png">PNG (Lossless)</option>
+          </select>
+        </div>
+
+        <button id="btn-download-current" type="button" class="btn btn-primary">
+          Download Current Scan (Full Res)
+        </button>
+
+        <!-- Live progress area -->
+        <div id="progress-panel" class="progress-panel" hidden>
+          <div class="progress-header">
+            <span id="progress-label" class="progress-label">Preparing download…</span>
+            <button id="btn-cancel" type="button" class="btn-link">Cancel</button>
+          </div>
+          <progress id="progress-bar" class="afdl-progress" aria-labelledby="progress-label"></progress>
+        </div>
+
+        <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <!-- Multi-page range download -->
+      <details id="range-details" class="card range-card" hidden>
+        <summary id="range-summary" class="range-summary">Download Page Range</summary>
+        <div class="range-body">
+          <p id="range-hint" class="muted small">
+            Downloads pages sequentially into Downloads/antenati/…
+          </p>
+          <div class="range-inputs">
+            <label class="range-field">
+              <span id="label-range-from">From</span>
+              <input id="range-from" type="number" min="1" value="1" class="num-input">
+            </label>
+            <label class="range-field">
+              <span id="label-range-to">To</span>
+              <input id="range-to" type="number" min="1" value="1" class="num-input">
+            </label>
+          </div>
+          <button id="btn-download-range" type="button" class="btn btn-secondary">
+            Download Selected Pages
+          </button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

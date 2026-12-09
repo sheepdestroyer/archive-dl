@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Antenati Full-Res Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Download full zoomed-in resolution archive scans from Portale Antenati (antenati.cultura.gov.it) directly from the viewer or extension popup.",
+    "description": "Extension description"
+  },
+  "actionTitle": {
+    "message": "Antenati Full-Res Downloader",
+    "description": "Toolbar action tooltip"
+  }
+}

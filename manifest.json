@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "downloads",
+    "declarativeNetRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://antenati.cultura.gov.it/*",
+    "https://iiif-antenati.cultura.gov.it/*",
+    "https://dam-antenati.cultura.gov.it/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "antenati_iiif_headers",
+        "enabled": true,
+        "path": "rules/iiif-headers.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://antenati.cultura.gov.it/*"
+      ],
+      "js": [
+        "shared/iiif.js",
+        "shared/i18n.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

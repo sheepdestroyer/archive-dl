@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Antenati Haute Résolution",
+    "description": "Nom de l'extension"
+  },
+  "extDescription": {
+    "message": "Téléchargez les numérisations d'archives du Portale Antenati (antenati.cultura.gov.it) en pleine résolution zoomée depuis la visionneuse ou la fenêtre de l'extension.",
+    "description": "Description de l'extension"
+  },
+  "actionTitle": {
+    "message": "Antenati Haute Résolution",
+    "description": "Infobulle de l'icône dans la barre d'outils"
+  }
+}
